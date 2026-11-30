@@ -3,10 +3,10 @@
 # source regions via 'trends_geos' / count via 'daily_topic_count' in
 # autopilot/config.json. recent_topics_window is kept below the topic
 # count so the autopilot round-robins these and never invents off-topic.
-# Last refreshed: 2026-11-29T01:22:12.313414+00:00
-The Rise of Fast-Paced Sports Rivalries
-Exploring the Impact of Women in Competitive Sports
-The Science Behind Laser Technology Explained
-The Evolution of Streaming Services and Global Access
-Understanding Cyberpunk: The Future of Gaming Tech
-The Art of Dance: How Competitions Inspire Creativity
+# Last refreshed: 2026-11-30T01:21:51.873025+00:00
+The Evolution of Movie Soundtracks That Captivate Audiences
+The Science Behind Lottery Odds: Can You Really Win?
+Exploring the Rise of Live Sports Streaming Services
+What E. Coli Teaches Us About Food Safety and Health
+The Importance of Financial Literacy in Today's Economy
+Understanding the Fascinating World of Competitive Sports Standings
