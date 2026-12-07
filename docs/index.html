@@ -86,6 +86,13 @@
       each run.
     </p>
     <div class="panel note">
+      <strong>Stopped 2026-12-07.</strong> The channel got no traction after months of uploads, so
+      the autopilot is shut down: the Cloudflare Worker has no cron triggers (<code>crons = []</code>)
+      and <code>autopilot.yml</code> / <code>refresh-topics.yml</code> are disabled on GitHub. The
+      schedules below are what ran until then; <code>cloudflare-cron/README.md</code> has the
+      restart steps.
+    </div>
+    <div class="panel note">
       The system is split into <strong>two scheduled halves</strong>: a cheap <em>daily</em>
       job that refreshes the topic list from Google Trends, and an <em>every-4-hours</em> job
       that does the heavy render/judge/upload. They share state through tracked files under
@@ -141,7 +148,9 @@ flowchart TD
 
   <section>
     <h2>Cron schedules</h2>
-    <p class="lead">Cron strings live in <code>cloudflare-cron/wrangler.toml</code> (UTC); the Cloudflare
+    <p class="lead"><strong>Not running since 2026-12-07</strong> — <code>wrangler.toml</code> now has
+      <code>crons = []</code> and keeps these strings as comments. Cron strings live in
+      <code>cloudflare-cron/wrangler.toml</code> (UTC); the Cloudflare
       Worker maps each to a <code>workflow_dispatch</code> call. The GitHub workflows have no
       <code>schedule:</code> of their own.</p>
     <table>

@@ -1,5 +1,8 @@
 # TODO
 
+> **Stopped 2026-12-07** — no traction after months of uploads; the autopilot's
+> Cloudflare cron and GitHub workflows are off. See `cloudflare-cron/README.md`.
+
 ## YouTube monetization compliance (2025 "inauthentic content" policy)
 
 Make autopilot Shorts safely monetizable under the July 15, 2025 YPP update.

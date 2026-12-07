@@ -14,8 +14,12 @@ compatibility_date = "2024-11-01"
 #
 # Still 6 autopilot runs/day: videos.insert costs 1600 units against the default
 # 10,000/day quota, so a 7th slot would 403 rather than publish.
+
+# STOPPED 2026-12-07: the channel got no traction after months of daily
+# uploads, so the autopilot is shut down. An empty list removes every cron
+# trigger on deploy. To restart, put the two lines below back, `wrangler deploy`,
+# and re-enable both workflows (see README.md → "Restarting").
+#   "5 1,5,9,13,17,21 * * *",  # autopilot.yml — 6×/day; 01:05 UTC = 06:35 IST peak slot
+#   "40 0 * * *",              # refresh-topics.yml — daily, clear of the 01:05 autopilot slot
 [triggers]
-crons = [
-  "5 1,5,9,13,17,21 * * *",  # autopilot.yml — 6×/day; 01:05 UTC = 06:35 IST peak slot
-  "40 0 * * *",              # refresh-topics.yml — daily, clear of the 01:05 autopilot slot
-]
+crons = []

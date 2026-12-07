@@ -1,5 +1,30 @@
 # Cloudflare Worker cron trigger
 
+## Status: stopped (2026-12-07)
+
+The autopilot is shut down: after months of uploads to Global Insightist the
+channel got no traction. Nothing starts it any more:
+
+- **Cloudflare:** `wrangler.toml` now has `crons = []`, deployed to
+  `ytb-cron-trigger`, so the Worker has no cron triggers. The Worker itself and
+  its `GH_PAT` secret are still there.
+- **GitHub:** `autopilot.yml` and `refresh-topics.yml` are disabled in the
+  Actions tab, so a stray dispatch can't start a run either.
+
+The last successful upload run was 2026-11-30 20:00 UTC; every run after that
+failed. The deployed Worker was also older than this folder: it fired at
+00/04/08/12/16/20:00 UTC and the topic refresh at 01:21 UTC, not the slots below.
+
+### Restarting
+
+1. Put the two cron strings back in `wrangler.toml` (they're kept there as
+   comments) and run `wrangler deploy` from this folder.
+2. Re-enable the workflows:
+   `gh workflow enable autopilot.yml && gh workflow enable refresh-topics.yml`
+3. Check that `GH_PAT` hasn't expired (see "Verify it works").
+
+## What it does
+
 Reliable replacement for GitHub Actions' flaky native `schedule` event. This
 Worker runs on Cloudflare's cron triggers and fires the repo's workflows via the
 GitHub `workflow_dispatch` REST API.
